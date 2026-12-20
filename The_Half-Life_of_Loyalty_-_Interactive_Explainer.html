@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="figure">
+<title>Political Wealth — How Housing Inflation Rewires Debt, Demographics &amp; Succession</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Mono:wght@100..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Figure Style Tokens */
+  --background: #ffffff;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #ececec;
+
+  --on-surface: #121212;
+  --on-surface-variant: #5f5f5f;
+
+  --outline: #8a8a8a;
+  --outline-variant: #e3e3e3;
+
+  --primary: #121212;
+  --on-primary: #ffffff;
+  --primary-container: #e8e8e8;
+  --on-primary-container: #121212;
+  --secondary: #1f5fa8;
+  --tertiary: #b43c0b;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --data-1: #e8590c;
+  --data-2: #2f6db5;
+  --data-3: #1b8a6b;
+  --data-4: #8e5bb5;
+  --data-context: #c4c4c4;
+
+  --font-headline: 'Schibsted Grotesk', sans-serif;
+  --font-body: 'Newsreader', serif;
+  --font-label: 'Roboto Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0;
+  --rounded-full: 0.25rem;
+
+  --ink-rule: 1px solid var(--on-surface);
+  --hairline: 1px solid var(--outline-variant);
+  --grid-dash: 2 3;
+  --story-stroke: 3px;
+  --compare-stroke: 2px;
+  --context-stroke: 1.4px;
+  --bar-height: 6px;
+  --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+  --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+  /* 2. Shared Tokens */
+  --positive: #1b8a6b;
+  --warning: #b43c0b;
+  --focus: var(--primary);
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.25rem);
+  --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+  --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+}
+.page-shell * { min-width: 0; }
+
+.prose-col {
+  max-width: 66ch;
+}
+
+/* Typography & Voices */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--display-size);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-width: 20ch;
+}
+
+h2 {
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-md);
+}
+
+h3 {
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0 0 var(--space-md) 0;
+}
+
+.deck {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+  line-height: 1.48;
+  color: var(--on-surface-variant);
+  max-width: 58ch;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tertiary);
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.byline-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-xl);
+  padding: var(--space-sm) 0;
+  border-top: var(--ink-rule);
+  border-bottom: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xl);
+}
+
+.byline-row strong {
+  color: var(--on-surface);
+  font-weight: 500;
+}
+
+/* Color-keyed text highlights (only where matched to a plotted series) */
+.hl-1 {
+  background: var(--highlight-1);
+  color: var(--tertiary);
+  font-weight: 500;
+  padding: 0 0.15em;
+}
+
+.hl-2 {
+  background: var(--highlight-2);
+  color: var(--secondary);
+  font-weight: 500;
+  padding: 0 0.15em;
+}
+
+/* Mono & Numbers */
+.figure-value {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-sub, .source {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.source {
+  margin-top: var(--space-xs);
+  line-height: 1.45;
+}
+
+/* Section Rhythm */
+.essay-section {
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-xl);
+  border-top: var(--ink-rule);
+}
+
+.section-intro {
+  margin-bottom: var(--space-xl);
+}
+
+/* Interactive Figure Blocks */
+.figure-block {
+  margin: var(--space-xl) 0;
+}
+
+.figure-header {
+  margin-bottom: var(--space-md);
+}
+
+.chart-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+
+/* Control Aside Panel (low-tint surface only for tool controls) */
+.control-bar {
+  background: var(--surface-container-low);
+  border-top: var(--ink-rule);
+  border-bottom: var(--hairline);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md) var(--space-lg);
+  align-items: end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.control-label .val-readout {
+  color: var(--on-surface);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* Segmented Tabs / Chips */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+button {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  border: 1px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+}
+
+button:hover {
+  border-color: var(--on-surface);
+  background: var(--surface-container-low);
+}
+
+button:active {
+  background: var(--primary-container);
+}
+
+button.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+button.is-active:hover {
+  background: var(--on-surface-variant);
+  border-color: var(--on-surface-variant);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Range & Number Inputs */
+input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type="number"] {
+  font-family: var(--font-label);
+  font-size: 0.95rem;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ink-Ruled Stat Grid */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.stat {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-sm);
+  border-radius: var(--rounded-lg);
+}
+
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.stat-num {
+  font-family: var(--font-label);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  color: var(--on-surface);
+  line-height: 1.15;
+}
+
+.stat-delta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin-top: var(--space-xs);
+}
+
+.stat-delta.is-blue { color: var(--secondary); }
+.stat-delta.is-pos { color: var(--positive); }
+.stat-delta.is-muted { color: var(--on-surface-variant); }
+
+.stat-bar {
+  height: var(--bar-height);
+  background: var(--surface-container-high);
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+
+.stat-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.stat-bar > span.is-blue { background: var(--data-2); }
+.stat-bar > span.is-green { background: var(--data-3); }
+.stat-bar > span.is-muted { background: var(--data-context); }
+
+/* SVG Chart Styles (Figure Spec) */
+.chart-wrap {
+  width: 100%;
+  min-height: 260px;
+  position: relative;
+}
+
+.chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.gridline {
+  stroke: var(--outline-variant);
+  stroke-width: 1;
+  stroke-dasharray: var(--grid-dash);
+}
+
+.baseline {
+  stroke: var(--on-surface);
+  stroke-width: 1;
+}
+
+.axis-tick {
+  font-family: var(--font-label);
+  font-size: 11px;
+  fill: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.series-context {
+  stroke: var(--data-context);
+  stroke-width: var(--context-stroke);
+  fill: none;
+}
+
+.series-compare {
+  stroke: var(--data-2);
+  stroke-width: var(--compare-stroke);
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.series-story {
+  stroke: var(--data-1);
+  stroke-width: var(--story-stroke);
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.series-story-end { fill: var(--data-1); }
+.series-compare-end { fill: var(--data-2); }
+
+.label-story {
+  fill: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.label-compare {
+  fill: var(--secondary);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.label-context {
+  fill: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 11px;
+}
+
+.annot-line {
+  stroke: var(--on-surface);
+  stroke-width: 1;
+}
+
+.annot-text {
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  fill: var(--on-surface);
+}
+
+/* System Map Schematic (Section 0) */
+.system-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.node-box {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.node-rect {
+  fill: var(--background);
+  stroke: var(--outline);
+  stroke-width: 1.25;
+  transition: stroke var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out);
+}
+
+.node-box.is-selected .node-rect {
+  stroke: var(--data-1);
+  stroke-width: 2.5;
+  fill: var(--surface-container-low);
+}
+
+.node-box:hover .node-rect {
+  stroke: var(--on-surface);
+}
+
+.node-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 13px;
+  fill: var(--on-surface);
+}
+
+.node-kicker {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  fill: var(--on-surface-variant);
+}
+
+.node-box.is-selected .node-kicker {
+  fill: var(--tertiary);
+  font-weight: 500;
+}
+
+.causal-edge {
+  stroke: var(--data-context);
+  stroke-width: 1.5;
+  fill: none;
+  transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+}
+
+.causal-edge.is-active {
+  stroke: var(--data-1);
+  stroke-width: 2.75;
+}
+
+.system-detail-panel {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-md);
+}
+
+.jump-link {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: transparent;
+  border: 0;
+  padding: var(--space-xs) 0;
+  min-height: 44px;
+}
+
+.jump-link:hover {
+  background: transparent;
+  color: var(--on-surface);
+}
+
+/* 20-House Street Grid */
+.street-viz {
+  border-top: var(--hairline);
+  border-bottom: var(--ink-rule);
+  padding: var(--space-lg) 0;
+}
+
+.house-lot {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+/* Two-Column Figure Layout */
+.two-col-fig {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Tables (Figure Spec: no vertical lines, no zebra fills, ink rule header, hairline rows) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-md);
+  font-size: 0.9375rem;
+}
+
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-top: var(--ink-rule);
+  border-bottom: var(--ink-rule);
+}
+
+.data-table td {
+  padding: var(--space-md) var(--space-md) var(--space-md) 0;
+  border-bottom: var(--hairline);
+  vertical-align: top;
+}
+
+.data-table th.num,
+.data-table td.num {
+  text-align: right;
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tr.is-highlighted td {
+  background: var(--surface-container-low);
+}
+
+.data-table .story-cell {
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-weight: 500;
+}
+
+.data-table .compare-cell {
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-weight: 500;
+}
+
+/* Constitutional Flowchart & Timeline */
+.timeline-track {
+  position: relative;
+  padding: var(--space-md) 0;
+}
+
+.amendment-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+}
+
+.callout-note {
+  border-top: var(--ink-rule);
+  padding-top: var(--space-sm);
+  margin-top: var(--space-lg);
+  font-size: 0.95rem;
+  color: var(--on-surface-variant);
+}
+
+.callout-note strong {
+  color: var(--on-surface);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footnote / Methodology drawer */
+details.method-box {
+  margin-top: var(--space-lg);
+  border-top: var(--hairline);
+  padding-top: var(--space-sm);
+}
+
+details.method-box summary {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  padding: var(--space-xs) 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+details.method-box summary:hover {
+  color: var(--on-surface);
+}
+
+details.method-box p {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  max-width: 66ch;
+  margin-top: var(--space-sm);
+}
+
+.footer-sources {
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-lg);
+  border-top: var(--ink-rule);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+/* Responsive */
+@media (max-width: 840px) {
+  .system-grid,
+  .amendment-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  }
+  .control-bar {
+    padding: var(--space-md);
+  }
+  .data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-shell">
+
+  <!-- OPENING MASTHEAD -->
+  <header class="prose-col">
+    <span class="kicker">Visual Essay · Housing, Debt &amp; Political Realignment</span>
+    <h1>Political Wealth: How a $500,000 Home Sale Rewires Loyalty</h1>
+    <p class="deck">
+      One transaction adds $2 million in paper housing wealth while locking a young buyer into a 21-year debt overhang—setting off demographic, electoral, and constitutional pressures that only supply-side growth can unwind.
+    </p>
+    <div class="byline-row">
+      <span>Source Essay: <strong>Michael W. Green, &ldquo;Political Wealth&rdquo;</strong></span>
+      <span>Published: <strong>Dec 20, 2026</strong></span>
+      <span>Model Horizon: <strong>2026&ndash;2045</strong></span>
+    </div>
+  </header>
+
+  <!-- SECTION 0: THE INTERLOCKING ENGINE -->
+  <section aria-labelledby="sec0-title">
+    <div class="prose-col">
+      <p>
+        At a glance, rising home prices look like household prosperity. Yet in <em>Political Wealth</em>, Michael W. Green shows that marking up existing homes without building new ones sets off an interlocking chain reaction across balance sheets, mortgage ledgers, generational polling, and even constitutional succession rules.
+      </p>
+      <p>
+        Select any gear in the causal loop below to trace how <span class="hl-1">fixed-supply housing inflation</span> transmits pressure all the way to the 2028&ndash;2032 ballot box and the 22nd and 25th Amendments.
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="figure-header">
+        <div class="chart-title" id="sec0-title">The Five-Part Political Wealth Feedback Loop</div>
+        <div class="chart-sub">Click any mechanism node to inspect its transmission link and jump to the live model</div>
+      </div>
+
+      <div class="system-grid">
+        <div class="chart-wrap" style="min-height: 310px;">
+          <svg viewBox="0 0 620 340" role="img" aria-label="Causal loop connecting Housing Inflation, Debt Half-Life, Demographic Reconstitution, Constitutional Mechanics, and Supply-Side Growth">
+            <title>Five-Part Political Wealth Feedback Loop</title>
+            <defs>
+              <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)"></path>
+              </marker>
+              <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"></path>
+              </marker>
+            </defs>
+
+            <!-- Causal Edges -->
+            <path id="edge-1-2" class="causal-edge is-active" d="M 205 68 L 365 68" marker-end="url(#arrow-orange)"></path>
+            <path id="edge-2-3" class="causal-edge" d="M 480 104 L 480 164" marker-end="url(#arrow-gray)"></path>
+            <path id="edge-3-4" class="causal-edge" d="M 365 202 L 245 202" marker-end="url(#arrow-gray)"></path>
+            <path id="edge-4-5" class="causal-edge" d="M 140 240 L 140 274 L 240 274" marker-end="url(#arrow-gray)"></path>
+            <path id="edge-5-1" class="causal-edge" d="M 240 296 L 78 296 L 78 104" marker-end="url(#arrow-gray)"></path>
+
+            <!-- Node 1: Asset Inflation -->
+            <g class="node-box is-selected" data-node="1" tabindex="0" role="button" aria-label="1. Asset Inflation on Fixed Supply" onclick="selectSystemNode(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSystemNode(1);}">
+              <rect class="node-rect" x="20" y="32" width="185" height="72" rx="3"></rect>
+              <text class="node-kicker" x="34" y="54">01 · ASSET MARKUP</text>
+              <text class="node-title" x="34" y="74">20 Houses, $500k Bid</text>
+              <text class="node-kicker" x="34" y="92">+$2.0M stock / $0 buyer equity</text>
+            </g>
+
+            <!-- Node 2: Debt Half-Life -->
+            <g class="node-box" data-node="2" tabindex="0" role="button" aria-label="2. 21-Year Debt Half-Life" onclick="selectSystemNode(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSystemNode(2);}">
+              <rect class="node-rect" x="368" y="32" width="225" height="72" rx="3"></rect>
+              <text class="node-kicker" x="382" y="54">02 · DEBT MEMORY</text>
+              <text class="node-title" x="382" y="74">21-Year Debt Half-Life</text>
+              <text class="node-kicker" x="382" y="92">+$80k loan = ~$49k left in 2045</text>
+            </g>
+
+            <!-- Node 3: Demographic Reconstitution -->
+            <g class="node-box" data-node="3" tabindex="0" role="button" aria-label="3. Demographic Reconstitution" onclick="selectSystemNode(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSystemNode(3);}">
+              <rect class="node-rect" x="368" y="166" width="225" height="72" rx="3"></rect>
+              <text class="node-kicker" x="382" y="188">03 · VOTER TURNOVER</text>
+              <text class="node-title" x="382" y="208">Index Reconstitution</text>
+              <text class="node-kicker" x="382" y="226">68% (65+) vs 41% (18-39) loyalty</text>
+            </g>
+
+            <!-- Node 4: Constitutional Mechanics -->
+            <g class="node-box" data-node="4" tabindex="0" role="button" aria-label="4. 22nd and 25th Amendments" onclick="selectSystemNode(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSystemNode(4);}">
+              <rect class="node-rect" x="20" y="166" width="225" height="72" rx="3"></rect>
+              <text class="node-kicker" x="34" y="188">04 · SUCCESSION MATH</text>
+              <text class="node-title" x="34" y="208">22nd &amp; 25th Amendments</text>
+              <text class="node-kicker" x="34" y="226">11:59am (6y) vs 12:00pm (10y)</text>
+            </g>
+
+            <!-- Node 5: Supply-Side Exit -->
+            <g class="node-box" data-node="5" tabindex="0" role="button" aria-label="5. Build the 21st House" onclick="selectSystemNode(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSystemNode(5);}">
+              <rect class="node-rect" x="242" y="252" width="225" height="72" rx="3"></rect>
+              <text class="node-kicker" x="256" y="274">05 · SUPPLY-SIDE EXIT</text>
+              <text class="node-title" x="256" y="294">Build the 21st House</text>
+              <text class="node-kicker" x="256" y="312">Growth breaks the asset trap</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="system-detail-panel" id="system-detail">
+          <span class="kicker" id="sys-kicker">01 · ASSET MARKUP</span>
+          <h3 id="sys-heading">One $500k bid reprices all 20 homes—splitting parent and child</h3>
+          <p id="sys-body" style="margin-top: var(--space-sm);">
+            When an outside buyer outbids a 25-year-old for the house next door at $500,000 instead of $400,000, all 19 neighboring homes mark up by $100,000 each. The incumbent parent gains $100,000 in paper equity; the child keeps her $80,000 cash with zero housing wealth—and young adults' expectation of financial deterioration more than quadruples.
+          </p>
+          <div class="stat-grid" style="margin-top: var(--space-md);">
+            <div class="stat">
+              <div class="stat-label" id="sys-stat1-lbl">Combined Family Gain</div>
+              <div class="stat-num" id="sys-stat1-val">+$100,000</div>
+              <div class="stat-delta" id="sys-stat1-sub">100% captured by incumbent</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label" id="sys-stat2-lbl">Youth Pessimism Shift</div>
+              <div class="stat-num" id="sys-stat2-val">&gt; 4.0&times;</div>
+              <div class="stat-delta is-muted" id="sys-stat2-sub">Expected financial deterioration</div>
+            </div>
+          </div>
+          <button type="button" class="jump-link" id="sys-jump-btn" onclick="jumpToActiveSection()">Jump to Section 1: The Street of 20 Houses &rarr;</button>
+        </div>
+      </div>
+      <div class="source">Source: Structural synthesis of Michael W. Green, &ldquo;Political Wealth&rdquo; (Dec 20, 2026).</div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: THE STREET OF 20 HOUSES & THE $9 ILLUSION -->
+  <section id="sec-street" class="essay-section reveal" aria-labelledby="sec1-title">
+    <div class="prose-col section-intro">
+      <span class="kicker">01 · Asset Inflation vs. Household Balance Sheets</span>
+      <h2 id="sec1-title">A single $500,000 sale creates $2 million on paper—and $9 of relief at 4%</h2>
+      <p>
+        Picture a street of twenty identical $400,000 homes. Green&rsquo;s daughter saves $80,000 and qualifies for a $320,000 mortgage to buy the house next door—gaining proximity, child care, and family meals. Then an outside bidder offers $500,000. On paper, every other owner on the block is instantly $100,000 richer (<span class="hl-1">+$2.0M across 20 homes</span>). On her balance sheet, nothing changed—except the house vanished from her plans.
+      </p>
+      <p>
+        What if policymakers simply push mortgage rates down from 6% to 4% while keeping those same twenty houses fixed? A $320,000 loan at 6% costs $1,919 a month; a $400,000 loan at 4% costs $1,910. Even after a $20,000 parental gift, lower rates save just <span class="hl-2">$9 per month</span>—and because rival bidders also get 4% financing, cheaper credit leaks directly back into higher home prices.
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="figure-header">
+        <div class="chart-title">Interactive Balance Sheet: 20 Fixed Houses vs. Building the 21st</div>
+        <div class="chart-sub">Select a policy regime or adjust the marginal winning bid ($400k&ndash;$550k) and mortgage rate</div>
+      </div>
+
+      <div class="control-bar" role="region" aria-label="Housing street controls">
+        <div class="control-group" style="grid-column: 1 / -1;">
+          <span class="control-label">Market Scenario Preset</span>
+          <div class="btn-row">
+            <button type="button" id="preset-base" onclick="setStreetScenario('base')">Baseline ($400k · 6%)</button>
+            <button type="button" id="preset-outbid" class="is-active" onclick="setStreetScenario('outbid')">Outbid ($500k · 6%)</button>
+            <button type="button" id="preset-ratecut" onclick="setStreetScenario('ratecut')">Fed Rate Cut ($500k · 4%)</button>
+            <button type="button" id="preset-supply" onclick="setStreetScenario('supply')">Build 21st House ($400k · 6%)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="slider-bid">
+            <span>Marginal Sale Price</span>
+            <span class="val-readout mono" id="lbl-bid-val">$500,000</span>
+          </label>
+          <input type="range" id="slider-bid" min="400000" max="550000" step="10000" value="500000" oninput="onStreetControlChange()">
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="slider-rate">
+            <span>30-Year Mortgage Rate</span>
+            <span class="val-readout mono" id="lbl-rate-val">6.0%</span>
+          </label>
+          <input type="range" id="slider-rate" min="3.5" max="7.5" step="0.5" value="6.0" oninput="onStreetControlChange()">
+        </div>
+      </div>
+
+      <!-- 20/21 Houses SVG Architectural Grid -->
+      <div class="street-viz">
+        <div class="chart-wrap" style="min-height: 155px;">
+          <svg id="street-svg" viewBox="0 0 880 150" role="img" aria-label="20 houses on a street marked to the latest marginal sale price">
+            <title>Street of 20 Houses Mark-to-Market Grid</title>
+          </svg>
+        </div>
+        <div class="chart-sub" id="street-caption" style="margin-top: var(--space-sm);">
+          House #2 sold for $500,000 (+$100k). All 19 peer homes mark up to $500,000, adding $2,000,000 to paper stock.
+        </div>
+      </div>
+
+      <div class="stat-grid" aria-live="polite">
+        <div class="stat">
+          <div class="stat-label">Total Street Housing Value</div>
+          <div class="stat-num" id="st-total-val">$10.00M</div>
+          <div class="stat-delta" id="st-total-delta">+$2,000,000 paper wealth</div>
+          <div class="stat-bar"><span id="st-total-bar" style="width: 85%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Parent Net Worth Change</div>
+          <div class="stat-num" id="st-parent-val">+$100,000</div>
+          <div class="stat-delta" id="st-parent-delta">Mark-to-market on House #1</div>
+          <div class="stat-bar"><span id="st-parent-bar" style="width: 72%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Daughter Cash / Balance Sheet</div>
+          <div class="stat-num" id="st-daughter-cash">$80,000</div>
+          <div class="stat-delta is-muted" id="st-daughter-delta">Outbid — $0 housing equity</div>
+          <div class="stat-bar"><span id="st-daughter-bar" class="is-muted" style="width: 40%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Monthly Payment (If She Buys)</div>
+          <div class="stat-num" id="st-monthly-pmt">$2,398</div>
+          <div class="stat-delta is-blue" id="st-monthly-delta">+$480/mo on extra $80k (vs $1,919)</div>
+          <div class="stat-bar"><span id="st-monthly-bar" class="is-blue" style="width: 76%;"></span></div>
+        </div>
+      </div>
+
+      <div class="source">Source: Green, &ldquo;Political Wealth&rdquo; (20-house example; $320k @ 6% = $1,919/mo vs. $400k @ 4% = $1,910/mo). Standard 30-year fixed amortization.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE 21-YEAR DEBT HALF-LIFE -->
+  <section id="sec-halflife" class="essay-section reveal" aria-labelledby="sec2-title">
+    <div class="prose-col section-intro">
+      <span class="kicker">02 · The Half-Life of Debt</span>
+      <h2 id="sec2-title">It takes 21 years just to pay off half of the extra $80,000 mortgage</h2>
+      <p>
+        Suppose the daughter still buys on the block at $500,000: her father gifts $20,000 and the bank lends an <span class="hl-1">extra $80,000 at 6%</span>, adding $480 a month. Even if subsidized grandparent child care saves her $500 a month—leaving her $20 ahead in monthly cash flow—the debt itself stays etched onto her monthly mortgage statement for a generation.
+      </p>
+      <p>
+        After six years (72 payments), she still owes $73,118 of that extra $80,000. Even if JD Vance served ten years through January 2037 and Marco Rubio served eight more years until <span class="hl-2">January 2045</span>, she would still owe roughly $49,000 on the day Rubio left office.
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="figure-header">
+        <div class="chart-title">Remaining Principal on the Extra $80,000 Over 30 Years (2027&ndash;2057)</div>
+        <div class="chart-sub">Dollars remaining on incremental mortgage debt vs. baseline $320k amortization share (scaled)</div>
+      </div>
+
+      <div class="control-bar" role="region" aria-label="Mortgage half-life timeline controls">
+        <div class="control-group">
+          <label class="control-label" for="slider-year">
+            <span>Inspect Mortgage Year</span>
+            <span class="val-readout mono" id="lbl-year-val">Year 18 (Jan 2045)</span>
+          </label>
+          <input type="range" id="slider-year" min="0" max="30" step="1" value="18" oninput="onYearChange(this.value)">
+        </div>
+        <div class="control-group">
+          <span class="control-label">Political &amp; Amortization Milestones</span>
+          <div class="btn-row">
+            <button type="button" data-yr="6" onclick="setYearMilestone(6)">Yr 6 (72 pmts)</button>
+            <button type="button" data-yr="10" onclick="setYearMilestone(10)">Yr 10 (2037)</button>
+            <button type="button" data-yr="18" class="is-active" onclick="setYearMilestone(18)">Yr 18 (2045)</button>
+            <button type="button" data-yr="21" onclick="setYearMilestone(21)">Yr 21 (Half-Life)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-wrap" style="min-height: 310px;">
+        <svg id="halflife-svg" viewBox="0 0 820 320" role="img" aria-label="Line chart of remaining principal on extra $80,000 mortgage over 30 years showing 21-year half-life">
+          <title>Remaining Principal on the Extra $80,000 Mortgage (2027–2057)</title>
+        </svg>
+      </div>
+
+      <div class="stat-grid" aria-live="polite">
+        <div class="stat">
+          <div class="stat-label">Remaining Extra Debt</div>
+          <div class="stat-num" id="hl-debt-rem">$49,154</div>
+          <div class="stat-delta" id="hl-debt-pct">61.4% of extra $80,000 still owed</div>
+          <div class="stat-bar"><span id="hl-debt-bar" style="width: 61.4%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Cumulative Extra Interest Paid</div>
+          <div class="stat-num" id="hl-int-paid">$72,740</div>
+          <div class="stat-delta is-muted" id="hl-pmts-made">216 payments of $480/mo</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Political Era Context</div>
+          <div class="stat-num" id="hl-era-yr">Jan 2045</div>
+          <div class="stat-delta is-blue" id="hl-era-desc">End of hypothetical Vance (10y) + Rubio (8y) era</div>
+        </div>
+      </div>
+
+      <div class="source">Source: Green, &ldquo;Political Wealth&rdquo; (6% fixed 30-year mortgage on +$80,000 incremental principal; Year 6 = $73,118; Year 18 = ~$49,000; Half-life = 21 years).</div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DEMOGRAPHIC INDEX RECONSTITUTION -->
+  <section id="sec-demographics" class="essay-section reveal" aria-labelledby="sec3-title">
+    <div class="prose-col section-intro">
+      <span class="kicker">03 · Demographic Shifts &amp; Voter Loyalty</span>
+      <h2 id="sec3-title">Nobody has to change their mind for the GOP&rsquo;s coalition to tip below 50%</h2>
+      <p>
+        Borrowing from index fund mechanics, Green calls the next six years <em>index reconstitution</em>. In the Washington Post&ndash;Ipsos poll, 68% of Republicans aged 65+ say the party should keep following Donald Trump&rsquo;s lead, versus 41% of voters aged 18&ndash;39. Meanwhile, Pew projections show Baby Boomers shrinking from 64 million to 55 million by 2032—removing roughly a quarter of today&rsquo;s 65+ GOP voters from the electorate while younger cohorts expand it.
+      </p>
+      <p>
+        And waiting until 2032 carries a compounding trap. In the Yale Youth Poll, <span class="hl-2">Marco Rubio leads JD Vance 45% to 23%</span> among Republicans 65+, yet accounts for 30 of the 32 percentage points separating older and <span class="hl-1">under-35 voters</span> (where Vance leads 21% to 15%). Meanwhile, Marquette polling shows 61% of committed Republicans want a Trump loyalist—versus just 33% of Republican-leaning independents who decide general elections.
+      </p>
+    </div>
+
+    <div class="two-col-fig">
+      <!-- Chart A: Generational & Partisan Split -->
+      <div class="figure-block" style="margin: 0;">
+        <div class="figure-header">
+          <div class="chart-title">The 2028 Generational &amp; Marginal Voter Chasm</div>
+          <div class="chart-sub">Share of GOP / GOP-leaning respondents (%) across age &amp; loyalty cohorts</div>
+        </div>
+        <div class="chart-wrap" style="min-height: 280px;">
+          <svg id="polls-svg" viewBox="0 0 460 285" role="img" aria-label="Comparison bars showing 2028 GOP nomination and Trump loyalty splits by age and voter type">
+            <title>2028 GOP Nomination and Loyalty Polling by Age</title>
+          </svg>
+        </div>
+        <div class="source">Sources: Yale Youth Poll (2028 nomination), Washington Post&ndash;Ipsos (Dec), Marquette Law School (Dec).</div>
+      </div>
+
+      <!-- Chart B: 2032 Index Reconstitution Simulator -->
+      <div class="figure-block" style="margin: 0;">
+        <div class="figure-header">
+          <div class="chart-title">2032 Index Reconstitution Tipping Point</div>
+          <div class="chart-sub">Boomer attrition (64M &rarr; 55M) + attitude drift among surviving voters</div>
+        </div>
+
+        <div class="control-bar" style="margin-bottom: var(--space-md);">
+          <div class="control-group" style="grid-column: 1 / -1;">
+            <label class="control-label" for="slider-drift">
+              <span>Attitude Shift Among Surviving Voters (pts)</span>
+              <span class="val-readout mono" id="lbl-drift-val">-6.0 pts</span>
+            </label>
+            <input type="range" id="slider-drift" min="-15" max="0" step="0.5" value="-6" oninput="onDriftChange(this.value)">
+          </div>
+          <div class="control-group" style="grid-column: 1 / -1;">
+            <div class="btn-row">
+              <button type="button" data-drift="0" onclick="setDriftPreset(0)">Pure Attrition (0 pts)</button>
+              <button type="button" data-drift="-6" class="is-active" onclick="setDriftPreset(-6)">Essay Case (-6 pts &rarr; 49.2%)</button>
+              <button type="button" data-drift="-15" onclick="setDriftPreset(-15)">2026 Pace (-15 pts)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" style="min-height: 170px;">
+          <svg id="reconst-svg" viewBox="0 0 460 175" role="img" aria-label="Projected 2032 share supporting continued Trump leadership">
+            <title>Projected 2032 GOP Leadership Support</title>
+          </svg>
+        </div>
+
+        <div class="stat-grid" style="margin-top: var(--space-sm);" aria-live="polite">
+          <div class="stat">
+            <div class="stat-label">2032 Follow-Trump Share</div>
+            <div class="stat-num" id="rc-share">49.2%</div>
+            <div class="stat-delta" id="rc-status">Below 50% majority threshold</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Formative Imprinting (14&ndash;24)</div>
+            <div class="stat-num">2032 First Vote</div>
+            <div class="stat-delta is-muted">2026 14-yr-old is 16&ndash;20 during 2028&ndash;32</div>
+          </div>
+        </div>
+
+        <div class="source">Sources: Pew/Census Boomer projection (64M to 55M, -14%); Ghitza, Gelman &amp; Auerbach (ages 14&ndash;24 imprinting); Green &ldquo;Political Wealth.&rdquo;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CONSTITUTIONAL MECHANICS (22ND & 25TH AMENDMENTS) -->
+  <section id="sec-constitution" class="essay-section reveal" aria-labelledby="sec4-title">
+    <div class="prose-col section-intro">
+      <span class="kicker">04 · Constitutional Mechanics</span>
+      <h2 id="sec4-title">How one minute on January 20, 2027 unlocks four extra years in office</h2>
+      <p>
+        Columnists Edward Luce and S.E. Cupp argued that JD Vance and Marco Rubio might be wiser to wait until 2032. Yet under the <span class="hl-1">22nd Amendment</span>, only Vance can gain four extra years by waiting a single minute rather than four years. The operative word is <em>&ldquo;more&rdquo;</em>: serve <strong>more than two years</strong> of another president&rsquo;s term and you may be elected only once; serve two years or less and you may still be elected twice—allowing ten years in office through January 2037.
+      </p>
+      <p>
+        Separately, Section 4 of the <span class="hl-2">25th Amendment</span> specifies no evidentiary threshold for a vice president and Cabinet majority to declare presidential inability—only a written declaration—while sustaining a contested transfer requires a two-thirds vote in both chambers of Congress (where Democrats take control on January 3, 2027).
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="figure-header">
+        <div class="chart-title">Interactive Constitutional Clock: The Noon Cliff of January 20, 2027</div>
+        <div class="chart-sub">Toggle the exact minute a Vice President assumes presidential authority to compute 22nd Amendment term limits</div>
+      </div>
+
+      <div class="control-bar" role="region" aria-label="22nd Amendment timing controls">
+        <div class="control-group" style="grid-column: 1 / -1;">
+          <span class="control-label">Succession Timestamp (Midpoint of the 2025&ndash;2029 Term)</span>
+          <div class="btn-row">
+            <button type="button" id="btn-1159" onclick="setTransitionMinute('1159')">11:59 a.m. · Jan 20, 2027 (2 yrs + 1 min left)</button>
+            <button type="button" id="btn-1200" class="is-active" onclick="setTransitionMinute('1200')">12:00 p.m. Noon · Jan 20, 2027 (&le; 2 yrs left)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="amendment-split">
+        <!-- 22nd Amendment Timeline SVG -->
+        <div>
+          <div class="chart-wrap" style="min-height: 220px;">
+            <svg id="const-svg" viewBox="0 0 540 225" role="img" aria-label="Timeline comparing maximum presidential tenure at 11:59 a.m. versus 12:00 p.m. on January 20, 2027">
+              <title>22nd Amendment Tenure Cliff: 6 Years vs 10 Years</title>
+            </svg>
+          </div>
+          <div class="stat-grid" aria-live="polite">
+            <div class="stat">
+              <div class="stat-label">Remaining Partial Term</div>
+              <div class="stat-num" id="am-rem">2 yrs, 0 min</div>
+              <div class="stat-delta" id="am-rule-hit">Not &ldquo;more than two years&rdquo;</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Elected Terms Allowed</div>
+              <div class="stat-num" id="am-terms">2 Terms (2028, 2032)</div>
+              <div class="stat-delta is-pos" id="am-max">10 Years Max &rarr; Exits Jan 2037</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 25th Amendment Section 4 Decision Schematic -->
+        <div style="border-top: var(--ink-rule); padding-top: var(--space-sm);">
+          <div class="chart-title" style="font-size: 1.05rem; margin-bottom: var(--space-xs);">25th Amendment, Section 4 Thresholds</div>
+          <div class="chart-sub" style="margin-bottom: var(--space-md);">No medical or evidentiary standard defined in constitutional text</div>
+
+          <table class="data-table" style="margin-top: 0;">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Actor &amp; Requirement</th>
+                <th class="num">Threshold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Declaration</strong></td>
+                <td>VP + majority of principal Cabinet officers transmit written inability notice.</td>
+                <td class="num story-cell">&gt; 50% Cabinet</td>
+              </tr>
+              <tr>
+                <td><strong>2. Contest</strong></td>
+                <td>President submits written declaration that no inability exists; resumes powers unless challenged within 4 days.</td>
+                <td class="num">4-Day Window</td>
+              </tr>
+              <tr>
+                <td><strong>3. Congressional Vote</strong></td>
+                <td>Within 21 days, Congress must sustain the transfer—turning a passive Cabinet into a true Board of Directors.</td>
+                <td class="num compare-cell">2/3 House &amp; Senate</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout-note">
+            <strong>Historical Echo:</strong> Paul Ryan passed on 2016 at age 44—twelve years later, Wisconsin nominated JD Vance while Ryan stayed home. Dan Quayle sat out 1996—only to watch the party pick another Bush in 2000. Sitting out rarely preserves a claim.
+          </div>
+        </div>
+      </div>
+
+      <div class="source">Source: U.S. Constitution, 22nd Amendment &amp; 25th Amendment (Section 4); Green, &ldquo;Political Wealth&rdquo; (referencing Tom Malinowski, Jan 3 congressional shift, and Epstein veto repudiation).</div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: THE SUPPLY-SIDE EXIT -->
+  <section id="sec-growth" class="essay-section reveal" aria-labelledby="sec5-title">
+    <div class="prose-col section-intro">
+      <span class="kicker">05 · American Growth</span>
+      <h2 id="sec5-title">Build the 21st house rather than financing 21 years of extra debt</h2>
+      <p>
+        Neither the president nor the secretary of state sits on a local zoning board, yet federal economic policy sets the incentives. Chasing higher prices for incumbents while cutting interest rates into fixed housing stock traps young adults in decades of debt—creating the exact generational alienation that dissolves party coalitions over a 21-year mortgage horizon.
+      </p>
+      <p>
+        As Green concludes, you do not need to impoverish parents to improve their children&rsquo;s prospects: expanding supply—building the twenty-first house and pairing it with household cost relief—is the only move that solves both the monthly ledger and the long-term political coalition.
+      </p>
+    </div>
+
+    <div class="figure-block">
+      <div class="figure-header">
+        <div class="chart-title">Policy Matrix: Why Supply Growth Outperforms Price Support &amp; Rate Cuts</div>
+        <div class="chart-sub">Click any row to highlight how each regime propagates across all five parts of the system</div>
+      </div>
+
+      <table class="data-table" id="policy-table">
+        <thead>
+          <tr>
+            <th>Policy Path</th>
+            <th>Street Supply</th>
+            <th class="num">Buyer Loan</th>
+            <th class="num">Monthly Pmt</th>
+            <th class="num">Debt Half-Life</th>
+            <th>Coalition &amp; Imprinting Effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-row="0" class="is-highlighted" onclick="selectPolicyRow(0)" style="cursor: pointer;">
+            <td><strong>1. Protect Home Prices (6%)</strong><br><span class="chart-sub">Status quo scarcity</span></td>
+            <td>20 houses</td>
+            <td class="num">$400,000</td>
+            <td class="num">$2,398</td>
+            <td class="num story-cell">21 yrs (extra $80k)</td>
+            <td>Parent +$100k on paper; youth pessimism &gt;4&times;; 2032 loyalty falls below 50%.</td>
+          </tr>
+          <tr data-row="1" onclick="selectPolicyRow(1)" style="cursor: pointer;">
+            <td><strong>2. Cut Rates to 4% (Fixed Supply)</strong><br><span class="chart-sub">Demand stimulus into 20 lots</span></td>
+            <td>20 houses</td>
+            <td class="num">$400,000+</td>
+            <td class="num compare-cell">$1,910 (-$9)</td>
+            <td class="num">18&ndash;21 yrs (price bids up)</td>
+            <td>Saves $9/mo vs $320k @ 6%; cheaper credit capitalizes into higher bids for incumbents.</td>
+          </tr>
+          <tr data-row="2" onclick="selectPolicyRow(2)" style="cursor: pointer;">
+            <td><strong>3. Build the 21st House (Growth)</strong><br><span class="chart-sub">Supply expansion + household margin</span></td>
+            <td><strong>21+ houses</strong></td>
+            <td class="num"><strong>$320,000</strong></td>
+            <td class="num"><strong>$1,919</strong></td>
+            <td class="num" style="color: var(--positive); font-weight: 500;">$0 extra debt</td>
+            <td>Parent keeps $400k home; child avoids $80k surcharge; ages 14&ndash;24 see rising prospects.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <details class="method-box">
+        <summary>Methodology &amp; Source Notes</summary>
+        <p>
+          All dollar amounts, polling splits, demographic projections, and constitutional rules are drawn directly from Michael W. Green&rsquo;s essay <em>&ldquo;Political Wealth&rdquo;</em> (Dec 20, 2026). Mortgage amortization schedules use standard 30-year fixed monthly compounding ($M = P \cdot r(1+r)^{360} / [(1+r)^{360}-1]$), reproducing the essay&rsquo;s $1,919/mo ($320k at 6%), $1,910/mo ($400k at 4%), +$480/mo (+$80k at 6%), $73,118 Year-6 balance, ~$49,000 Year-18 balance, and 21-year half-life. The 2032 index reconstitution simulator anchors at the essay&rsquo;s 49.2% result for a 6-point survivor drop alongside Pew&rsquo;s 64M-to-55M Boomer decline.
+        </p>
+      </details>
+
+      <div class="footer-sources">
+        <strong>Sources Cited in Essay:</strong> Michael W. Green, <em>Political Wealth</em> (Dec 20, 2026) · Yale Youth Poll (2028 GOP nomination by age) · Marquette Law School Survey (December) · Washington Post&ndash;Ipsos Poll (December) · Pew Research Center tabulation of U.S. Census Baby Boomer projections · Yair Ghitza, Andrew Gelman &amp; Jonathan Auerbach (formative partisan imprinting, ages 14&ndash;24) · U.S. Constitution, Amendments XXII &amp; XXV.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// === DATA & STATE ===
+const SYSTEM_NODES = {
+  1: {
+    kicker: `01 · ASSET MARKUP`,
+    heading: `One $500k bid reprices all 20 homes—splitting parent and child`,
+    body: `When an outside buyer outbids a 25-year-old for the house next door at $500,000 instead of $400,000, all 19 neighboring homes mark up by $100,000 each. The incumbent parent gains $100,000 in paper equity; the child keeps her $80,000 cash with zero housing wealth—and young adults' expectation of financial deterioration more than quadruples.`,
+    s1Lbl: `Combined Family Gain`,
+    s1Val: `+$100,000`,
+    s1Sub: `100% captured by incumbent`,
+    s2Lbl: `Youth Pessimism Shift`,
+    s2Val: `> 4.0×`,
+    s2Sub: `Expected financial deterioration`,
+    target: `sec-street`,
+    jumpText: `Jump to Section 1: The Street of 20 Houses →`,
+    edge: `edge-1-2`
+  },
+  2: {
+    kicker: `02 · DEBT MEMORY`,
+    heading: `A 21-year mortgage half-life outlasts multiple presidencies`,
+    body: `Even if the child buys at $500k with a $20k gift and saves $500/mo via family childcare, the extra $80,000 loan at 6% costs $480/mo. Six years in, $73,118 remains; 18 years in (January 2045), ~$49,000 remains. It takes 21 years just to halve the extra debt.`,
+    s1Lbl: `Year 6 Balance (72 Pmts)`,
+    s1Val: `$73,118`,
+    s1Sub: `91.4% of +$80k still owed`,
+    s2Lbl: `Debt Half-Life`,
+    s2Val: `21 Years`,
+    s2Sub: `~$49k still owed in Jan 2045`,
+    target: `sec-halflife`,
+    jumpText: `Jump to Section 2: The 21-Year Debt Half-Life →`,
+    edge: `edge-2-3`
+  },
+  3: {
+    kicker: `03 · VOTER TURNOVER`,
+    heading: `Boomer attrition + youth imprinting tips the GOP index below 50%`,
+    body: `68% of GOP voters 65+ favor continuing Trump's lead vs. 41% of ages 18–39. As Boomers decline 14% (64M to 55M by 2032), about a quarter of 65+ GOP voters leave the electorate. Combined with just a 6-point drop among survivors, loyalty falls to 49.2%—and ages 14–24 imprint permanently.`,
+    s1Lbl: `2032 Tipping Point`,
+    s1Val: `49.2%`,
+    s1Sub: `With -6 pt survivor drift`,
+    s2Lbl: `65+ vs 18-39 Loyalty`,
+    s2Val: `68% vs 41%`,
+    s2Sub: `27-point generational chasm`,
+    target: `sec-demographics`,
+    jumpText: `Jump to Section 3: Demographic Index Reconstitution →`,
+    edge: `edge-3-4`
+  },
+  4: {
+    kicker: `04 · SUCCESSION MATH`,
+    heading: `Waiting one minute until noon Jan 20, 2027 adds four years of eligibility`,
+    body: `Under the 22nd Amendment, serving "more than two years" of another's term limits a successor to one elected term (6 years total). Assuming office at 12:00 p.m. noon on Jan 20, 2027 allows two elected terms (10 years, until 2037). Section 4 of the 25th Amendment requires only a Cabinet declaration, though overriding a contest takes 2/3 of Congress.`,
+    s1Lbl: `11:59 a.m. Transition`,
+    s1Val: `6 Yrs Max`,
+    s1Sub: `1 elected term (exits 2033)`,
+    s2Lbl: `12:00 p.m. Noon`,
+    s2Val: `10 Yrs Max`,
+    s2Sub: `2 elected terms (exits 2037)`,
+    target: `sec-constitution`,
+    jumpText: `Jump to Section 4: Constitutional Mechanics →`,
+    edge: `edge-4-5`
+  },
+  5: {
+    kicker: `05 · SUPPLY-SIDE EXIT`,
+    heading: `Build the 21st house instead of subsidizing bids into 20 fixed lots`,
+    body: `Cutting mortgage rates from 6% to 4% saves a buyer just $9/mo on a $400k vs $320k loan—while fueling higher bids that enrich incumbent owners. Only expanding supply ("building the 21st house") keeps parents whole while relieving young buyers from 21 years of extra debt.`,
+    s1Lbl: `6% ($320k) vs 4% ($400k)`,
+    s1Val: `$9 / mo`,
+    s1Sub: `$1,919 vs $1,910 monthly payment`,
+    s2Lbl: `21st House Outcome`,
+    s2Val: `$0 Extra Debt`,
+    s2Sub: `Solves balance sheet & coalition`,
+    target: `sec-growth`,
+    jumpText: `Jump to Section 5: The Supply-Side Exit →`,
+    edge: `edge-5-1`
+  }
+};
+
+let state = {
+  bid: 500000,
+  rate: 6.0,
+  houses: 20,
+  outbid: true,
+  year: 18,
+  drift: -6.0,
+  minute: `1200`,
+  activeTarget: `sec-street`
+};
+
+// === AMORTIZATION MATH ===
+function calcMonthlyPayment(principal, annualRatePct, years) {
+  const r = (annualRatePct / 100) / 12;
+  const n = years * 12;
+  if (r === 0) return principal / n;
+  const factor = Math.pow(1 + r, n);
+  return principal * (r * factor) / (factor - 1);
+}
+
+function calcRemainingBalance(principal, annualRatePct, years, monthsPaid) {
+  const r = (annualRatePct / 100) / 12;
+  const n = years * 12;
+  if (monthsPaid >= n) return 0;
+  if (monthsPaid <= 0) return principal;
+  if (r === 0) return principal * (1 - monthsPaid / n);
+  const fn = Math.pow(1 + r, n);
+  const fk = Math.pow(1 + r, monthsPaid);
+  return principal * (fn - fk) / (fn - 1);
+}
+
+function fmtMoney(val) {
+  return `$` + Math.round(val).toLocaleString(`en-US`);
+}
+
+// === SECTION 0: SYSTEM MAP ===
+function selectSystemNode(nodeId) {
+  const data = SYSTEM_NODES[nodeId];
+  if (!data) return;
+
+  document.querySelectorAll(`.node-box`).forEach(el => {
+    el.classList.toggle(`is-selected`, Number(el.dataset.node) === nodeId);
+  });
+
+  document.querySelectorAll(`.causal-edge`).forEach(el => {
+    const active = el.id === data.edge;
+    el.classList.toggle(`is-active`, active);
+    el.setAttribute(`marker-end`, active ? `url(#arrow-orange)` : `url(#arrow-gray)`);
+  });
+
+  const setText = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setText(`sys-kicker`, data.kicker);
+  setText(`sys-heading`, data.heading);
+  setText(`sys-body`, data.body);
+  setText(`sys-stat1-lbl`, data.s1Lbl);
+  setText(`sys-stat1-val`, data.s1Val);
+  setText(`sys-stat1-sub`, data.s1Sub);
+  setText(`sys-stat2-lbl`, data.s2Lbl);
+  setText(`sys-stat2-val`, data.s2Val);
+  setText(`sys-stat2-sub`, data.s2Sub);
+
+  state.activeTarget = data.target;
+  const btn = document.getElementById(`sys-jump-btn`);
+  if (btn) {
+    btn.textContent = data.jumpText;
+  }
+}
+
+function jumpToActiveSection() {
+  const el = document.getElementById(state.activeTarget);
+  if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+// === SECTION 1: STREET OF 20 HOUSES ===
+function setStreetScenario(preset) {
+  const btns = [`preset-base`, `preset-outbid`, `preset-ratecut`, `preset-supply`];
+  btns.forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.classList.remove(`is-active`);
+  });
+  const activeBtn = document.getElementById(`preset-${preset}`);
+  if (activeBtn) activeBtn.classList.add(`is-active`);
+
+  if (preset === `base`) {
+    state.bid = 400000;
+    state.rate = 6.0;
+    state.houses = 20;
+    state.outbid = false;
+  } else if (preset === `outbid`) {
+    state.bid = 500000;
+    state.rate = 6.0;
+    state.houses = 20;
+    state.outbid = true;
+  } else if (preset === `ratecut`) {
+    state.bid = 500000;
+    state.rate = 4.0;
+    state.houses = 20;
+    state.outbid = true;
+  } else if (preset === `supply`) {
+    state.bid = 400000;
+    state.rate = 6.0;
+    state.houses = 21;
+    state.outbid = false;
+  }
+
+  const sBid = document.getElementById(`slider-bid`);
+  const sRate = document.getElementById(`slider-rate`);
+  if (sBid) sBid.value = state.bid;
+  if (sRate) sRate.value = state.rate;
+
+  renderStreetSection();
+}
+
+function onStreetControlChange() {
+  const sBid = document.getElementById(`slider-bid`);
+  const sRate = document.getElementById(`slider-rate`);
+  if (sBid) state.bid = Number(sBid.value);
+  if (sRate) state.rate = Number(sRate.value);
+  state.houses = 20;
+  state.outbid = state.bid > 400000;
+
+  [`preset-base`, `preset-outbid`, `preset-ratecut`, `preset-supply`].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.classList.remove(`is-active`);
+  });
+  renderStreetSection();
+}
+
+function renderStreetSection() {
+  const lblBid = document.getElementById(`lbl-bid-val`);
+  const lblRate = document.getElementById(`lbl-rate-val`);
+  if (lblBid) lblBid.textContent = fmtMoney(state.bid);
+  if (lblRate) lblRate.textContent = state.rate.toFixed(1) + `%`;
+
+  const svg = document.getElementById(`street-svg`);
+  if (svg) {
+    const cols = 11;
+    const houseW = 66;
+    const gapX = 12;
+    const startX = 16;
+    let markup = `<title>Street of ${state.houses} Houses Mark-to-Market Grid</title>`;
+
+    for (let i = 0; i < state.houses; i++) {
+      const row = Math.floor(i / cols);
+      const col = i % cols;
+      const x = startX + col * (houseW + gapX);
+      const y = row === 0 ? 12 : 82;
+
+      const isParent = i === 0;
+      const isNextDoor = i === 1;
+      const is21st = i === 20;
+
+      let fillCol = `var(--surface-container)`;
+      let strokeCol = `var(--outline)`;
+      let strokeW = `1.2`;
+      let labelTxt = `#${i + 1}`;
+      let priceTxt = `$${Math.round(state.bid / 1000)}k`;
+
+      if (isParent) {
+        fillCol = `var(--background)`;
+        strokeCol = `var(--on-surface)`;
+        strokeW = `2`;
+        labelTxt = `PARENT`;
+      } else if (isNextDoor && state.outbid) {
+        fillCol = `var(--data-1)`;
+        strokeCol = `var(--tertiary)`;
+        strokeW = `2`;
+        labelTxt = `OUTBID`;
+      } else if (isNextDoor && !state.outbid) {
+        fillCol = `var(--data-2)`;
+        strokeCol = `var(--secondary)`;
+        strokeW = `2`;
+        labelTxt = `CHILD`;
+      } else if (is21st) {
+        fillCol = `var(--data-3)`;
+        strokeCol = `var(--data-3)`;
+        strokeW = `2`;
+        labelTxt = `21ST`;
+      } else if (state.bid > 400000) {
+        fillCol = `var(--surface-container-low)`;
+        strokeCol = `var(--data-1)`;
+        strokeW = `1.3`;
+      }
+
+      const textFill = (isNextDoor || is21st) ? `var(--on-primary)` : `var(--on-surface)`;
+      const subFill = (isNextDoor || is21st) ? `var(--on-primary)` : `var(--on-surface-variant)`;
+
+      // Simple geometric house silhouette (roof + body)
+      markup += `
+        <g class="house-lot">
+          <polygon points="${x},${y + 18} ${x + houseW / 2},${y + 2} ${x + houseW},${y + 18}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${strokeW}" />
+          <rect x="${x + 4}" y="${y + 18}" width="${houseW - 8}" height="38" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${strokeW}" />
+          <text x="${x + houseW / 2}" y="${y + 33}" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="500" fill="${textFill}">${labelTxt}</text>
+          <text x="${x + houseW / 2}" y="${y + 47}" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="500" fill="${subFill}">${priceTxt}</text>
+        </g>
+      `;
+    }
+    svg.innerHTML = markup;
+  }
+
+  // Stats update
+  const totalVal = state.houses * state.bid;
+  const baseTotal = 20 * 400000;
+  const deltaTotal = totalVal - baseTotal;
+  const parentGain = state.bid - 400000;
+
+  // Daughter loan if she matches bid (with $80k savings + $20k gift if bid > 400k, else $80k down)
+  const downPmt = state.bid > 400000 ? 100000 : 80000;
+  const loanAmt = Math.max(0, state.bid - downPmt);
+  const monthly = calcMonthlyPayment(loanAmt, state.rate, 30);
+  const baseMonthly = calcMonthlyPayment(320000, 6.0, 30);
+  const monthlyDiff = monthly - baseMonthly;
+
+  const setText = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  const setWidth = (id, pct) => {
+    const el = document.getElementById(id);
+    if (el) el.style.width = Math.max(4, Math.min(100, pct)) + `%`;
+  };
+
+  setText(`st-total-val`, `$${(totalVal / 1e6).toFixed(2)}M`);
+  setText(`st-total-delta`, state.houses === 21
+    ? `+$400,000 real new housing stock`
+    : (deltaTotal > 0 ? `+${fmtMoney(deltaTotal)} paper markup` : `Baseline housing stock ($8.0M)`));
+  setWidth(`st-total-bar`, (totalVal / 11000000) * 100);
+
+  setText(`st-parent-val`, parentGain >= 0 ? `+${fmtMoney(parentGain)}` : fmtMoney(parentGain));
+  setText(`st-parent-delta`, parentGain > 0 ? `Mark-to-market on House #1` : `Unchanged home equity ($400k)`);
+  setWidth(`st-parent-bar`, parentGain > 0 ? Math.min(100, (parentGain / 150000) * 100) : 12);
+
+  setText(`st-daughter-cash`, `$80,000`);
+  if (state.houses === 21) {
+    setText(`st-daughter-delta`, `Acquires 21st house at $400k ($0 extra debt)`);
+  } else if (state.outbid) {
+    setText(`st-daughter-delta`, `Outbid at ${fmtMoney(state.bid)} — $0 housing equity`);
+  } else {
+    setText(`st-daughter-delta`, `Acquires House #2 at $400k next door`);
+  }
+
+  setText(`st-monthly-pmt`, fmtMoney(monthly));
+  if (loanAmt === 400000 && state.rate === 4.0) {
+    setText(`st-monthly-delta`, `Saves only $9/mo vs $320k @ 6% ($1,919)`);
+  } else if (monthlyDiff > 5) {
+    setText(`st-monthly-delta`, `+${fmtMoney(monthlyDiff)}/mo vs $320k @ 6% ($1,919)`);
+  } else if (monthlyDiff < -5) {
+    setText(`st-monthly-delta`, `${fmtMoney(monthlyDiff)}/mo vs $320k @ 6% ($1,919)`);
+  } else {
+    setText(`st-monthly-delta`, `Baseline $320k @ 6% payment ($1,919/mo)`);
+  }
+  setWidth(`st-monthly-bar`, (monthly / 3000) * 100);
+
+  const cap = document.getElementById(`street-caption`);
+  if (cap) {
+    if (state.houses === 21) {
+      cap.textContent = `A 21st home is built at $400,000. Both parent and child live side by side without inflating neighborhood debt.`;
+    } else if (state.bid > 400000 && state.rate === 4.0) {
+      cap.textContent = `Rate cut to 4.0% on fixed 20-house supply: borrowing $400,000 costs $1,910/mo—just $9/mo below $320k at 6%—while rival 4% bids push prices higher.`;
+    } else if (state.bid > 400000) {
+      cap.textContent = `House #2 sold for ${fmtMoney(state.bid)}. All 19 peer homes mark up by ${fmtMoney(parentGain)}, adding ${fmtMoney(deltaTotal)} in paper wealth while pricing out the daughter.`;
+    } else {
+      cap.textContent = `At $400,000, the daughter's $80k down payment + $320k loan wins House #2 next door.`;
+    }
+  }
+}
+
+// === SECTION 2: 21-YEAR DEBT HALF-LIFE CHART ===
+function onYearChange(val) {
+  state.year = Number(val);
+  document.querySelectorAll(`#sec-halflife .btn-row button`).forEach(b => {
+    b.classList.toggle(`is-active`, Number(b.dataset.yr) === state.year);
+  });
+  renderHalfLifeChart();
+}
+
+function setYearMilestone(yr) {
+  state.year = yr;
+  const sYr = document.getElementById(`slider-year`);
+  if (sYr) sYr.value = yr;
+  document.querySelectorAll(`#sec-halflife .btn-row button`).forEach(b => {
+    b.classList.toggle(`is-active`, Number(b.dataset.yr) === yr);
+  });
+  renderHalfLifeChart();
+}
+
+function renderHalfLifeChart() {
+  const lblYr = document.getElementById(`lbl-year-val`);
+  const calYear = 2027 + state.year;
+  if (lblYr) lblYr.textContent = `Year ${state.year} (Jan ${calYear})`;
+
+  const extraLoan = 80000;
+  const rate = 6.0;
+  const mPmt = calcMonthlyPayment(extraLoan, rate, 30);
+  const remAtYear = calcRemainingBalance(extraLoan, rate, 30, state.year * 12);
+  const totalPaid = mPmt * state.year * 12;
+  const prinPaid = extraLoan - remAtYear;
+  const intPaid = Math.max(0, totalPaid - prinPaid);
+
+  const setText = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setText(`hl-debt-rem`, fmtMoney(remAtYear));
+  setText(`hl-debt-pct`, `${((remAtYear / extraLoan) * 100).toFixed(1)}% of extra $80,000 still owed`);
+  const bar = document.getElementById(`hl-debt-bar`);
+  if (bar) bar.style.width = `${(remAtYear / extraLoan) * 100}%`;
+
+  setText(`hl-int-paid`, fmtMoney(intPaid));
+  setText(`hl-pmts-made`, `${state.year * 12} payments of ${fmtMoney(mPmt)}/mo`);
+  setText(`hl-era-yr`, `Jan ${calYear}`);
+
+  let eraDesc = `Post-2045 payoff tail`;
+  if (state.year === 0) eraDesc = `Purchase closing (Jan 2027)`;
+  else if (state.year <= 6) eraDesc = `Early amortization (${state.year * 12} payments; Yr 6 = $73,118)`;
+  else if (state.year <= 10) eraDesc = `Within 10-yr Vance window (2027–2037)`;
+  else if (state.year <= 18) eraDesc = `Within Vance (10y) + Rubio (8y) era through Jan 2045`;
+  else if (state.year <= 21) eraDesc = `Approaching the 21-year debt half-life ($40,000)`;
+  setText(`hl-era-desc`, eraDesc);
+
+  // Draw SVG
+  const svg = document.getElementById(`halflife-svg`);
+  if (!svg) return;
+
+  const padL = 62, padR = 138, padT = 26, padB = 38;
+  const w = 820 - padL - padR;
+  const h = 320 - padT - padB;
+  const xOf = yr => padL + (yr / 30) * w;
+  const yOf = val => padT + h - (val / 80000) * h;
+
+  let out = `<title>Remaining Principal on Extra $80,000 Mortgage</title>`;
+
+  // Horizontal dashed gridlines
+  [0, 20000, 40000, 60000, 80000].forEach(tick => {
+    const y = yOf(tick);
+    const isZero = tick === 0;
+    out += `<line x1="${padL}" y1="${y}" x2="${padL + w}" y2="${y}" class="${isZero ? `baseline` : `gridline`}" />`;
+    out += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" class="axis-tick">$${tick / 1000}k</text>`;
+  });
+
+  // 50% Half-Life horizontal reference mark
+  const yHalf = yOf(40000);
+  out += `<line x1="${xOf(21)}" y1="${padT}" x2="${xOf(21)}" y2="${padT + h}" stroke="var(--data-context)" stroke-dasharray="2 3" stroke-width="1" />`;
+
+  // X-axis ticks
+  [0, 6, 10, 18, 21, 30].forEach(yr => {
+    const x = xOf(yr);
+    out += `<text x="${x}" y="${padT + h + 20}" text-anchor="middle" class="axis-tick">Yr ${yr} (${27 + yr})</text>`;
+  });
+
+  // Gray context line: Linear straight-line payoff (what people intuitively expect!)
+  out += `<line x1="${xOf(0)}" y1="${yOf(80000)}" x2="${xOf(30)}" y2="${yOf(0)}" class="series-context" />`;
+  out += `<text x="${xOf(15) - 8}" y="${yOf(40000) + 18}" text-anchor="end" class="label-context">Linear intuition (15 yr half-life)</text>`;
+
+  // Blue comparison band for Vance 10y + Rubio 8y (2027-2045)
+  out += `<rect x="${xOf(0)}" y="${padT}" width="${xOf(18) - xOf(0)}" height="${h}" fill="var(--data-2)" fill-opacity="0.06" />`;
+  out += `<line x1="${xOf(18)}" y1="${padT}" x2="${xOf(18)}" y2="${padT + h}" stroke="var(--data-2)" stroke-width="1.2" stroke-dasharray="3 3" />`;
+  out += `<text x="${xOf(18) - 6}" y="${padT + 14}" text-anchor="end" class="label-compare">Jan 2045: ~$49k left</text>`;
+
+  // Story line: Exact 6% amortization curve
+  let d = ``;
+  for (let yr = 0; yr <= 30; yr += 0.5) {
+    const b = calcRemainingBalance(80000, 6.0, 30, yr * 12);
+    d += `${yr === 0 ? `M` : `L`} ${xOf(yr).toFixed(1)} ${yOf(b).toFixed(1)} `;
+  }
+  out += `<path d="${d}" class="series-story" />`;
+  out += `<circle cx="${xOf(30)}" cy="${yOf(0)}" r="4" class="series-story-end" />`;
+  out += `<text x="${xOf(30) + 8}" y="${yOf(0) + 4}" class="label-story">Extra $80k (6%)</text>`;
+
+  // Annotation at 21-year half-life
+  out += `<circle cx="${xOf(21)}" cy="${yHalf}" r="4.5" fill="var(--on-surface)" />`;
+  out += `<line x1="${xOf(21)}" y1="${yHalf}" x2="${xOf(21) + 18}" y2="${yHalf - 24}" class="annot-line" />`;
+  out += `<text x="${xOf(21) + 22}" y="${yHalf - 27}" class="annot-text">21-yr half-life ($40k)</text>`;
+
+  // Interactive cursor marker
+  const cx = xOf(state.year);
+  const cy = yOf(remAtYear);
+  out += `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + h}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+  out += `<circle cx="${cx}" cy="${cy}" r="6" fill="var(--background)" stroke="var(--data-1)" stroke-width="3" />`;
+  const tagX = state.year > 22 ? cx - 10 : cx + 10;
+  const anchor = state.year > 22 ? `end` : `start`;
+  out += `<text x="${tagX}" y="${Math.max(padT + 16, cy - 10)}" text-anchor="${anchor}" class="label-story" font-size="12.5">${fmtMoney(remAtYear)}</text>`;
+
+  svg.innerHTML = out;
+}
+
+// === SECTION 3: POLLS & 2032 INDEX RECONSTITUTION ===
+function renderPollsChart() {
+  const svg = document.getElementById(`polls-svg`);
+  if (!svg) return;
+
+  const rows = [
+    { group: `YALE: 2028 NOMINATION (AGE 65+)`, items: [
+      { lbl: `Marco Rubio`, val: 45, cls: `compare`, txtCls: `label-compare` },
+      { lbl: `JD Vance`, val: 23, cls: `story`, txtCls: `label-story` }
+    ]},
+    { group: `YALE: 2028 NOMINATION (UNDER 35)`, items: [
+      { lbl: `JD Vance`, val: 21, cls: `story`, txtCls: `label-story` },
+      { lbl: `Marco Rubio`, val: 15, cls: `compare`, txtCls: `label-compare` }
+    ]},
+    { group: `WAPO-IPSOS: FOLLOW TRUMP'S LEAD`, items: [
+      { lbl: `Age 65+`, val: 68, cls: `compare`, txtCls: `label-compare` },
+      { lbl: `Age 18–39`, val: 41, cls: `story`, txtCls: `label-story` }
+    ]},
+    { group: `MARQUETTE: PREFER TRUMP LOYALIST`, items: [
+      { lbl: `ID Republicans`, val: 61, cls: `context`, txtCls: `label-context` },
+      { lbl: `GOP-Lean Ind.`, val: 33, cls: `story`, txtCls: `label-story` }
+    ]}
+  ];
+
+  const padL = 112, maxW = 290;
+  let y = 16;
+  let out = `<title>Generational &amp; Marginal Voter Polling Splits</title>`;
+
+  rows.forEach(g => {
+    out += `<text x="0" y="${y}" font-family="Roboto Mono, monospace" font-size="10.5" font-weight="500" fill="var(--on-surface-variant)">${g.group}</text>`;
+    y += 10;
+    g.items.forEach(it => {
+      const bw = (it.val / 80) * maxW;
+      const fill = it.cls === `story` ? `var(--data-1)` : (it.cls === `compare` ? `var(--data-2)` : `var(--data-context)`);
+      out += `<rect x="${padL}" y="${y}" width="${maxW}" height="14" fill="var(--surface-container-high)" />`;
+      out += `<rect x="${padL}" y="${y}" width="${bw}" height="14" fill="${fill}" />`;
+      out += `<text x="${padL - 8}" y="${y + 11}" text-anchor="end" class="axis-tick">${it.lbl}</text>`;
+      out += `<text x="${padL + bw + 6}" y="${y + 11}" class="${it.txtCls}">${it.val}%</text>`;
+      y += 20;
+    });
+    y += 14;
+  });
+
+  svg.innerHTML = out;
+}
+
+function onDriftChange(val) {
+  state.drift = Number(val);
+  document.querySelectorAll(`#sec-demographics .btn-row button`).forEach(b => {
+    b.classList.toggle(`is-active`, Number(b.dataset.drift) === state.drift);
+  });
+  renderReconstitutionChart();
+}
+
+function setDriftPreset(val) {
+  state.drift = val;
+  const s = document.getElementById(`slider-drift`);
+  if (s) s.value = val;
+  document.querySelectorAll(`#sec-demographics .btn-row button`).forEach(b => {
+    b.classList.toggle(`is-active`, Number(b.dataset.drift) === val);
+  });
+  renderReconstitutionChart();
+}
+
+function renderReconstitutionChart() {
+  const lbl = document.getElementById(`lbl-drift-val`);
+  if (lbl) lbl.textContent = `${state.drift.toFixed(1)} pts`;
+
+  // Essay math: pure index reconstitution leaves 55.2%; -6 pts yields exact 49.2%
+  const baseReconstituted = 55.2;
+  const projected = Math.max(30, Math.min(70, baseReconstituted + state.drift));
+
+  const shareEl = document.getElementById(`rc-share`);
+  const statusEl = document.getElementById(`rc-status`);
+  if (shareEl) shareEl.textContent = `${projected.toFixed(1)}%`;
+  if (statusEl) {
+    if (projected < 50) {
+      statusEl.textContent = `Below 50% majority threshold (-${(50 - projected).toFixed(1)} pts)`;
+      statusEl.className = `stat-delta`;
+    } else {
+      statusEl.textContent = `Above 50% majority (+${(projected - 50).toFixed(1)} pts)`;
+      statusEl.className = `stat-delta is-blue`;
+    }
+  }
+
+  const svg = document.getElementById(`reconst-svg`);
+  if (!svg) return;
+
+  const padL = 52, padR = 24, padT = 20, padB = 34;
+  const w = 460 - padL - padR;
+  const h = 175 - padT - padB;
+  const xOf = pct => padL + ((pct - 30) / 45) * w;
+
+  let out = `<title>2032 GOP Leadership Support Projection</title>`;
+  // Gridlines at 35, 45, 50, 60, 70
+  [35, 45, 50, 60, 70].forEach(p => {
+    const x = xOf(p);
+    const is50 = p === 50;
+    out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + h}" stroke="${is50 ? `var(--on-surface)` : `var(--outline-variant)`}" stroke-width="${is50 ? `1.5` : `1`}" ${is50 ? `` : `stroke-dasharray="2 3"`} />`;
+    out += `<text x="${x}" y="${padT + h + 18}" text-anchor="middle" class="axis-tick">${p}%</text>`;
+  });
+  out += `<text x="${xOf(50)}" y="${padT - 5}" text-anchor="middle" class="annot-text">50% Majority</text>`;
+
+  const bars = [
+    { lbl: `2026 Age 65+`, val: 68, col: `var(--data-2)`, txtCls: `label-compare`, y: padT + 14 },
+    { lbl: `Pure Reconst.`, val: 55.2, col: `var(--data-context)`, txtCls: `label-context`, y: padT + 46 },
+    { lbl: `2032 Projected`, val: projected, col: projected < 50 ? `var(--data-1)` : `var(--data-2)`, txtCls: projected < 50 ? `label-story` : `label-compare`, y: padT + 78 }
+  ];
+
+  bars.forEach(b => {
+    const bw = Math.max(0, xOf(b.val) - xOf(30));
+    out += `<rect x="${xOf(30)}" y="${b.y}" width="${bw}" height="18" fill="${b.col}" />`;
+    out += `<text x="${xOf(30) - 6}" y="${b.y + 13}" text-anchor="end" class="axis-tick">${b.lbl}</text>`;
+    out += `<text x="${xOf(30) + bw + 6}" y="${b.y + 13}" class="${b.txtCls}" font-weight="500">${b.val.toFixed(1)}%</text>`;
+  });
+
+  svg.innerHTML = out;
+}
+
+// === SECTION 4: 22ND AMENDMENT CLOCK ===
+function setTransitionMinute(minCode) {
+  state.minute = minCode;
+  const b1 = document.getElementById(`btn-1159`);
+  const b2 = document.getElementById(`btn-1200`);
+  if (b1) b1.classList.toggle(`is-active`, minCode === `1159`);
+  if (b2) b2.classList.toggle(`is-active`, minCode === `1200`);
+  renderConstitutionChart();
+}
+
+function renderConstitutionChart() {
+  const isNoon = state.minute === `1200`;
+
+  const setText = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+
+  if (isNoon) {
+    setText(`am-rem`, `2 yrs, 0 min`);
+    setText(`am-rule-hit`, `Not "more than two years"`);
+    setText(`am-terms`, `2 Terms (2028, 2032)`);
+    setText(`am-max`, `10 Years Max → Exits Jan 2037`);
+  } else {
+    setText(`am-rem`, `2 yrs, 1 min`);
+    setText(`am-rule-hit`, `Triggers "more than two years" cap`);
+    setText(`am-terms`, `1 Term (2028 only)`);
+    setText(`am-max`, `6 Years Max → Exits Jan 2033`);
+  }
+
+  const svg = document.getElementById(`const-svg`);
+  if (!svg) return;
+
+  const padL = 32, padR = 24;
+  const w = 540 - padL - padR;
+  const xYear = yr => padL + ((yr - 2025) / 12) * w; // 2025 to 2037
+
+  let out = `<title>22nd Amendment Term Window 2025–2037</title>`;
+
+  // Year axis 2025..2037
+  [2025, 2027, 2029, 2031, 2033, 2035, 2037].forEach(yr => {
+    const x = xYear(yr);
+    out += `<line x1="${x}" y1="30" x2="${x}" y2="175" class="${yr === 2027 ? `baseline` : `gridline`}" />`;
+    out += `<text x="${x}" y="195" text-anchor="middle" class="axis-tick">${yr}</text>`;
+  });
+
+  // Midpoint marker label
+  out += `<text x="${xYear(2027)}" y="20" text-anchor="middle" class="annot-text">Jan 20, 2027 Midpoint</text>`;
+
+  // Track 1: 11:59 a.m. (always shown for comparison)
+  const y1 = 56;
+  out += `<rect x="${xYear(2025)}" y="${y1}" width="${xYear(2027) - xYear(2025)}" height="28" fill="var(--surface-container-high)" />`;
+  out += `<rect x="${xYear(2027)}" y="${y1}" width="${xYear(2033) - xYear(2027)}" height="28" fill="${!isNoon ? `var(--data-1)` : `var(--data-context)`}" />`;
+  out += `<text x="${xYear(2027) + 8}" y="${y1 + 18}" font-family="Roboto Mono, monospace" font-size="11" font-weight="500" fill="${!isNoon ? `var(--on-primary)` : `var(--on-surface)`}">11:59 a.m. → 6 yrs max (Jan 2033)</text>`;
+
+  // Track 2: 12:00 p.m. Noon
+  const y2 = 112;
+  out += `<rect x="${xYear(2025)}" y="${y2}" width="${xYear(2027) - xYear(2025)}" height="28" fill="var(--surface-container-high)" />`;
+  out += `<rect x="${xYear(2027)}" y="${y2}" width="${xYear(2037) - xYear(2027)}" height="28" fill="${isNoon ? `var(--data-1)` : `var(--data-context)`}" />`;
+  out += `<text x="${xYear(2027) + 8}" y="${y2 + 18}" font-family="Roboto Mono, monospace" font-size="11" font-weight="500" fill="${isNoon ? `var(--on-primary)` : `var(--on-surface)`}">12:00 p.m. Noon → 10 yrs max (Jan 2037)</text>`;
+
+  // Bracket showing +4 yrs difference
+  out += `<line x1="${xYear(2033)}" y1="150" x2="${xYear(2037)}" y2="150" stroke="var(--secondary)" stroke-width="2" />`;
+  out += `<text x="${(xYear(2033) + xYear(2037)) / 2}" y="166" text-anchor="middle" class="label-compare">+4 yrs from 1 min</text>`;
+
+  svg.innerHTML = out;
+}
+
+// === SECTION 5: POLICY ROW SELECTOR ===
+function selectPolicyRow(idx) {
+  document.querySelectorAll(`#policy-table tbody tr`).forEach(tr => {
+    tr.classList.toggle(`is-highlighted`, Number(tr.dataset.row) === idx);
+  });
+}
+
+// === SCROLL REVEAL ===
+function initScrollReveal() {
+  const reveals = document.querySelectorAll(`.reveal`);
+  if (!(`IntersectionObserver` in window)) {
+    reveals.forEach(el => el.classList.add(`is-visible`));
+    return;
+  }
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(`is-visible`);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+}
+
+// === INITIALIZE ===
+document.addEventListener(`DOMContentLoaded`, () => {
+  selectSystemNode(1);
+  renderStreetSection();
+  renderHalfLifeChart();
+  renderPollsChart();
+  renderReconstitutionChart();
+  renderConstitutionChart();
+  initScrollReveal();
+});
+</script>
+</body>
+</html>
